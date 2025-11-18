@@ -1,0 +1,17 @@
+{
+  "install": {
+    "include": [
+      "^package\\.json$",
+      "^\\.env$"
+    ]
+  },
+  "restart": {
+    "include": [
+      "\\.html",
+       "\\.js",
+       "\\.css"
+    ]
+  },
+  "throttle": 150
+}
+

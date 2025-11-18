@@ -1,0 +1,63 @@
+/* styles */
+/* called by your view template */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family:Georgia, serif;
+  padding: 0;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #130f40;
+}
+
+.container {
+  max-width: 900px;
+  margin-right:auto;
+  margin-left: auto;
+  padding: 0 2rem;
+}
+
+h1 {
+  font-style: italic;
+  color: #e056fd;
+  font-size: 4rem;
+}
+
+a {
+  color: #4834d4;
+  font-weight: bold;
+}
+
+a:hover, a:active {
+  color: #be2edd;
+}
+
+p {
+  max-width: 600px;
+}
+
+hr {
+  border: none;
+  border: 1px solid #95afc0;
+}
+
+li {
+  margin-bottom: 1rem;
+}
+
+footer {
+  margin-top: 50px;
+  padding: 3rem 0;
+  background: #dff9fb;
+  border-top: 2px solid #95afc0;
+}
+
+footer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Using {{template.template_name}} Templates</title>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <!--   
+      This is how you include a partial.   
+
+      Partials can be useful when you have a big block of content, 
+      and want to clean up your main file.
+
+      -->
+      {{> partials/intro}}
+
+      <h2>
+        Iterating
+      </h2>
+      <p>
+        {{template.template_name}} is a "logic-less" templating system, but it
+        can still iterate over data to make your life easy.
+      </p>
+
+      <h3>
+        Iterating over an array
+      </h3>
+      <p>
+        For example this is how you'd display an array of all the flavors of
+        sparking water in the {{company_name}} HQ fridge:
+      </p>
+
+        <!--   
+
+        For all Mustache iteration logic you'll use this synatax:
+
+        Open the logic with the # before the array name
+
+        {{#sample_array}}
+        <p>{{.}}</p>
+        {{/sample_array}}
+
+        With a single dimension array you can just use this shorthand to display the value: {{.}}
+
+        -->
+      <ul>
+        {{#water_flavors}}
+        <li>{{.}}</li>
+        {{/water_flavors}}
+      </ul>
+
+      <h3>
+        Iterating over an array of objects
+      </h3>
+
+      <p>
+        This is how you'd display an array of objects&hellip;like what's playing
+        next on the {{company_name}} team playlist:
+      </p>
+      <!--   
+
+      For an array of objects, you start the code block as normal, with the # before the array name
+
+      {{#sample_array}}
+      <p>{{data_1}} {{data_2}}</p>
+      {{/sample_array}}
+
+      But then you call our exactly what items you want to display. Using {{.}} will just 
+      tell you that you're displaying an object.
+
+      -->
+      
+      <ol>
+        {{#office_playlist}}
+        <li>
+          <strong>{{song_title}}</strong> by {{song_artist}} <br /><em
+            >Requested by {{requested_by}}</em
+          >
+        </li>
+        {{/office_playlist}}
+      </ol>
+
+      <h2>
+        Using boolean values
+      </h2>
+      <p>
+        Mustache can also display info based on boolean values. You can use this
+        to change the content of your page.
+      </p>
+      <p>
+        <code>is_holiday: false</code>
+      <!--   
+
+      To display something only when a boolean is true, use a # to start your code block.
+
+      To display something only when a boolean is false, use a ^ to start your code block.
+
+      You can use both when you want to display different messaging based those values. 
+      Don't think of this as an if/else block, but two seperate if statements.
+
+      For example down below: 
+
+      If it is a holiday, display: Today's a holiday! Don't come in! 
+      If it is not a holiday display: Today is a workday.
+
+      -->
+        
+        {{#is_holiday}} Today's a holiday! Don't come in! {{/is_holiday}}
+        {{^is_holiday}} Today is a workday. {{/is_holiday}}
+      </p>
+
+      <p>
+        <code>is_coffee_fresh: true</code>
+
+        {{#is_coffee_fresh}} The coffee is hot and fresh! Come and get it!
+        {{/is_coffee_fresh}} {{^is_coffee_fresh}} There's no coffee! Anyone up
+        for a Grumpy's run? {{/is_coffee_fresh}}
+      </p>
+
+      <h2>
+        Creating Reusable Components
+      </h2>
+
+      <p>
+        {{template.template_name}} also makes it easy to break your markup into
+        smaller, reusable files called <i>partials</i>. This is useful for
+        things like the footer and navigation which will be present across all
+        of your pages.
+      </p>
+    </main>
+
+    <!--   
+    This is how you include a partial.   
+    
+    Partials are useful when you have small reusable pieces of code
+    that you might want to have on multiple pages, like a footer
+
+    -->
+    {{> partials/footer}}
+  </body>
+</html>
