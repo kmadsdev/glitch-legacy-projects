@@ -1,0 +1,35 @@
+<!--
+    This is the main layout file. You can include any information that 
+    present on every page of your site. The individual page contents will 
+    be included where in the handlebars body tag
+-->
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Using {{template.template_name}} Templates</title>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+<body>
+    <main class="container">
+      {{{body}}}
+    </main>
+
+  
+
+    <!--
+        This is how you include a partial.   
+
+        Partials are useful when you have small reusable pieces of code
+        that you might want to have on multiple pages, like a footer
+    -->
+  
+    {{> footer}}
+
+  
+</body>
+</html>
