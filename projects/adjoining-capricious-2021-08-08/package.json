@@ -1,5 +1,5 @@
 {
-  "name": "Volft",
+  "name": "adjoining-capricious",
   "version": "1.5.0",
   "description": "bot discord",
   "main": "index.js",
@@ -19,9 +19,6 @@
   },
   "engines": {
     "node": "12.x"
-  },
-  "repository": {
-    "url": "https://glitch.com/edit/#!/hello-express"
   },
   "license": "MIT",
   "keywords": [
